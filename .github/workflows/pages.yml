@@ -52,6 +52,8 @@ jobs:
             if (workflow.data.type !== 'file') throw new Error('Missing Pages workflow');
             console.log('Downloaded and verified ' + files.length + ' site files.');
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Validate documentation pages
         run: |
           test -f index.html
