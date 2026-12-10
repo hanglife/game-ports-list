@@ -24,3 +24,8 @@
 - https://s2arm.com/
 
 只使用自己合法取得的游戏文件和密钥；本文档不分发商业游戏 ROM 或密钥。项目状态和系统要求以对应上游仓库最新 README、release 和具体游戏记录为准。
+
+
+## 首次启用 GitHub Pages（只需一次）
+
+GitHub App 当前连接没有 Pages 管理权限，不能替仓库打开 Pages。请在仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。完成一次后，后续 push 到 main 会自动构建并部署。
