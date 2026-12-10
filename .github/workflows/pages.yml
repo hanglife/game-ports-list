@@ -14,10 +14,43 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main branch
-        uses: actions/checkout@v4
+      - name: Download site files through GitHub Contents API
+        uses: actions/github-script@v7
         with:
-          ref: main
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const files = [
+              'index.html',
+              '01-switch-native-ports.html',
+              '02-nxnative-usage-guide.html',
+              '03-ios-game-library-installation.html',
+              '04-hallucination-control.html',
+              'README.md',
+              'AI-VERIFICATION-PROTOCOL.md',
+              'CODEX-GUARDRAILS.md'
+            ];
+            for (const file of files) {
+              const result = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path: file,
+                ref: 'main'
+              });
+              if (Array.isArray(result.data) || result.data.type !== 'file') {
+                throw new Error('Expected file: ' + file);
+              }
+              fs.mkdirSync(path.dirname(file), { recursive: true });
+              fs.writeFileSync(file, Buffer.from(result.data.content, 'base64'));
+            }
+            const workflow = await github.rest.repos.getContent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path: '.github/workflows/pages.yml',
+              ref: 'main'
+            });
+            if (workflow.data.type !== 'file') throw new Error('Missing Pages workflow');
+            console.log('Downloaded and verified ' + files.length + ' site files.');
       - uses: actions/configure-pages@v5
       - name: Validate documentation pages
         run: |
