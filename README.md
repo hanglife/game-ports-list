@@ -4,7 +4,9 @@
 
 ## 文档入口
 
-部署后网站：https://hanglife.github.io/game-ports-list/
+网站入口：https://hanglife.github.io/game-ports-list/
+
+CDN（jsDelivr）：https://cdn.jsdelivr.net/gh/hanglife/game-ports-list@main/index.html
 
 - [01 · Switch 原生移植技术全景](01-switch-native-ports.html)
 - [02 · nxnative 落地使用指南](02-nxnative-usage-guide.html)
@@ -30,6 +32,5 @@
 
 仓库 Pages Source 已设置为 GitHub Actions。后续 push 到 main 自动部署。
 
-## 首次启用 GitHub Pages（只需一次）
 
-GitHub App 当前连接没有 Pages 管理权限，不能替仓库打开 Pages。请在仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。完成一次后，后续 push 到 main 会自动构建并部署。
+Pages 已通过 GitHub Actions 自动部署；workflow 运行成功后访问网站入口。
